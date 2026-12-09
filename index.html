@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>드럼 낙하 채보 뷰어</title>
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <strong class="app">드럼 낙하 채보</strong>
+        <button id="open-btn">파일 열기</button>
+        <input id="file-input" type="file" accept=".gp,.gp3,.gp4,.gp5,.gpx" hidden />
+        <select id="sample-sel" title="샘플">
+          <option value="">샘플…</option>
+          <option value="Drums.gp5">Drums.gp5 (GP5)</option>
+          <option value="full-song.gpx">full-song.gpx (GP6)</option>
+          <option value="percussion-all.gp5">percussion-all.gp5 (GP5)</option>
+          <option value="drum-tabs.gp">drum-tabs.gp (GP7, 주법 모음)</option>
+        </select>
+        <label>트랙 <select id="track-sel" disabled></select></label>
+        <span id="title" class="title"></span>
+      </div>
+      <div class="row">
+        <button id="play-btn" disabled>재생</button>
+        <button id="stop-btn" disabled>처음으로</button>
+        <label>재생 속도
+          <select id="speed-sel">
+            <option value="0.5">50%</option>
+            <option value="0.75">75%</option>
+            <option value="0.9">90%</option>
+            <option value="1" selected>100%</option>
+          </select>
+        </label>
+        <label>스크롤 <input id="scroll-range" type="range" min="0.5" max="4" step="0.25" value="1.25" /> <span id="scroll-val"></span></label>
+        <label>노트 색 <select id="palette-sel"></select></label>
+        <label><input id="mute-chk" type="checkbox" /> 드럼 소리 끄기</label>
+        <span id="time" class="time"></span>
+      </div>
+      <input id="seek" type="range" min="0" max="1000" value="0" />
+      <div id="info" class="info"></div>
+      <div id="legend" class="legend" aria-label="주법 표시"></div>
+      <div id="status" class="status">GP5 / GPX(GP6) / GP7·8 파일을 열거나 끌어다 놓으세요.</div>
+    </header>
+    <main>
+      <section class="lane-panel">
+        <canvas id="lanes"></canvas>
+        <div id="empty" class="empty">파일을 끌어다 놓거나 <b>파일 열기</b>를 누르세요<br /><small>스페이스 재생/일시정지 · ←→ 3초 이동 · ↑↓ 스크롤 속도</small></div>
+      </section>
+      <section id="notation-wrap" class="notation-panel">
+        <div id="notation"></div>
+      </section>
+    </main>
+    <div id="drop" class="drop" hidden>여기에 놓으면 열립니다</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
