@@ -32,6 +32,10 @@ const ui = {
   notation: el('notation'),
   drop: el('drop'),
   empty: el('empty'),
+  gameBtn: el<HTMLButtonElement>('game-btn'),
+  hudTitle: el('hud-title'),
+  hudTime: el('hud-time'),
+  hudProgress: el('hud-progress'),
 };
 
 // 사이트가 하위 경로(예: GitHub Pages의 /저장소이름/)에 있어도 찾을 수 있게 빌드 기본 경로 기준으로 만든다
@@ -215,6 +219,10 @@ function frame() {
     const bar = chart.bars.findLast(b => b.ms <= shownMs);
     const bpm = chart.tempo.findLast(t => t.ms <= shownMs)?.bpm ?? chart.tempo[0].bpm;
     ui.time.textContent = `${fmt(shownMs)} / ${fmt(chart.durationMs)} · 마디 ${bar ? bar.barIndex + 1 : 1} · ${Math.round(bpm * api.playbackSpeed)} BPM`;
+    if (gameMode) {
+      ui.hudTime.textContent = ui.time.textContent;
+      ui.hudProgress.style.width = `${Math.min(100, (shownMs / chart.durationMs) * 100)}%`;
+    }
     if (!seeking) ui.seek.value = String(Math.round((shownMs / chart.durationMs) * 1000));
   }
   requestAnimationFrame(frame);
@@ -286,11 +294,36 @@ ui.seek.onchange = () => {
   seeking = false;
 };
 
+// ---------- 크게 보기 (레인 화면만 전체 화면으로) ----------
+
+let gameMode = false;
+
+function setGameMode(on: boolean) {
+  gameMode = on;
+  document.body.classList.toggle('game', on);
+  ui.gameBtn.textContent = on ? '작게 보기' : '크게 보기';
+  ui.hudTitle.textContent = ui.title.textContent ?? '';
+  // 전체 화면은 브라우저가 막을 수 있다. 그래도 헤더·악보를 숨긴 크게 보기는 유지한다.
+  if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
+ui.gameBtn.onclick = () => setGameMode(!gameMode);
+// Esc로 전체 화면을 빠져나오면 크게 보기도 끝낸다
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && gameMode) setGameMode(false);
+});
+
 window.addEventListener('keydown', e => {
   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) {
     if (e.target.type !== 'range') return;
   }
-  if (e.code === 'Space') {
+  if (e.code === 'KeyF' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    setGameMode(!gameMode);
+  } else if (e.code === 'Escape' && gameMode) {
+    setGameMode(false);
+  } else if (e.code === 'Space') {
     e.preventDefault();
     if (!ui.playBtn.disabled) api.playPause();
   } else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {

@@ -76,3 +76,18 @@ main { flex: 1; display: flex; min-height: 0; }
   .lane-panel { min-height: 60vh; }
   .notation-panel { border-left: 0; border-top: 1px solid #222837; }
 }
+
+/* 크게 보기: 헤더와 악보를 숨기고 레인 화면만 */
+.hud { display: none; }
+body.game header,
+body.game .notation-panel { display: none; }
+body.game .lane-panel { min-width: 0; }
+body.game .hud {
+  display: flex; flex-direction: column; gap: 6px;
+  position: absolute; top: 12px; left: 16px; right: 16px;
+  pointer-events: none; color: #b4c0d3; font-size: 15px;
+}
+.hud-row { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
+.hud-bar { height: 3px; background: rgba(255, 255, 255, 0.08); border-radius: 2px; overflow: hidden; }
+.hud-bar > div { height: 100%; width: 0; background: #7a5cff; }
+.hud-hint { font-size: 12px; color: #66728a; }

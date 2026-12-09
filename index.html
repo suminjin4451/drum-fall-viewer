@@ -19,6 +19,7 @@
           <option value="drum-tabs.gp">drum-tabs.gp (GP7, 주법 모음)</option>
         </select>
         <label>트랙 <select id="track-sel" disabled></select></label>
+        <button id="game-btn" title="레인 화면만 크게 보기 (F, 나가기 Esc)">크게 보기</button>
         <span id="title" class="title"></span>
       </div>
       <div class="row">
@@ -45,7 +46,12 @@
     <main>
       <section class="lane-panel">
         <canvas id="lanes"></canvas>
-        <div id="empty" class="empty">파일을 끌어다 놓거나 <b>파일 열기</b>를 누르세요<br /><small>스페이스 재생/일시정지 · ←→ 3초 이동 · ↑↓ 스크롤 속도</small></div>
+        <div id="empty" class="empty">파일을 끌어다 놓거나 <b>파일 열기</b>를 누르세요<br /><small>스페이스 재생/일시정지 · ←→ 3초 이동 · ↑↓ 스크롤 속도 · F 크게 보기</small></div>
+        <div id="hud" class="hud">
+          <div class="hud-row"><span id="hud-title"></span><span id="hud-time"></span></div>
+          <div class="hud-bar"><div id="hud-progress"></div></div>
+          <div class="hud-hint">스페이스 재생/일시정지 · ←→ 이동 · ↑↓ 스크롤 · F 또는 Esc 나가기</div>
+        </div>
       </section>
       <section id="notation-wrap" class="notation-panel">
         <div id="notation"></div>
